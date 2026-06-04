@@ -56,10 +56,12 @@ public class LoginForm extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
         jLabel3.setText("Username");
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
         jLabel4.setText("password");
 
+        txtUsername.setText("Username");
         txtUsername.addActionListener(this::txtUsernameActionPerformed);
+
+        txtPassword.setText("jPasswordField1");
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
         jLabel5.setText("Belum punya akun?");
@@ -152,28 +154,13 @@ public class LoginForm extends javax.swing.JFrame {
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         String user = txtUsername.getText();
-String pass = new String(txtPassword.getPassword());
+        String pass = new String(txtPassword.getPassword());
 
-if (user.equals(RegisterForm.usernameSah) && pass.equals(RegisterForm.passwordSah) && !user.equals("")) {
-    // 1. Tampilkan pesan sukses
-    javax.swing.JOptionPane.showMessageDialog(this, "Login Berhasil! Selamat Datang.");
-    
-    // 2. Buat objek baru dari class HomePage
-    HomePage halamanUtama = new HomePage();
-    
-    // 3. Set agar HomePage langsung otomatis Full Screen saat terbuka
-    halamanUtama.setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
-    
-    // 4. Tampilkan halaman HomePage
-    halamanUtama.setVisible(true);
-    
-    // 5. Tutup Form Login yang sedang aktif saat ini
-    this.dispose(); 
-    
-} else {
-    // Jika salah, tampilkan pesan error dan tetap di halaman login
-    javax.swing.JOptionPane.showMessageDialog(this, "Username atau Password salah!", "Login Gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
-}
+        if (user.equals(RegisterForm.usernameSah) && pass.equals(RegisterForm.passwordSah) && !user.equals("")) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Login Berhasil! Selamat Datang.");
+        } else {
+        javax.swing.JOptionPane.showMessageDialog(this, "Username atau Password salah!", "Login Gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }   
     }//GEN-LAST:event_jButton3ActionPerformed
 
 
