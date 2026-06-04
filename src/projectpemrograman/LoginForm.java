@@ -9,7 +9,9 @@ package projectpemrograman;
  * @author Jiwa
  */
 public class LoginForm extends javax.swing.JFrame {
-    
+
+    public static String registeredUsername = "";
+    public static String registeredPassword = "";
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(LoginForm.class.getName());
 
     /**
@@ -38,7 +40,8 @@ public class LoginForm extends javax.swing.JFrame {
         txtPassword = new javax.swing.JPasswordField();
         jLabel5 = new javax.swing.JLabel();
         jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        btnLogin = new javax.swing.JButton();
+        jButton1 = new javax.swing.JButton();
 
         jToggleButton1.setText("jToggleButton1");
 
@@ -58,10 +61,7 @@ public class LoginForm extends javax.swing.JFrame {
 
         jLabel4.setText("password");
 
-        txtUsername.setText("Username");
         txtUsername.addActionListener(this::txtUsernameActionPerformed);
-
-        txtPassword.setText("jPasswordField1");
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 2, 14)); // NOI18N
         jLabel5.setText("Belum punya akun?");
@@ -69,8 +69,11 @@ public class LoginForm extends javax.swing.JFrame {
         jButton2.setText("Register here ");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
-        jButton3.setText("Login");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        btnLogin.setText("Login");
+        btnLogin.addActionListener(this::btnLoginActionPerformed);
+
+        jButton1.setText("Admin");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -88,22 +91,21 @@ public class LoginForm extends javax.swing.JFrame {
                             .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(66, 66, 66)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButton3)
+                            .addComponent(btnLogin)
                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                 .addComponent(txtUsername)
-                                .addComponent(txtPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 149, Short.MAX_VALUE)))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addComponent(txtPassword, javax.swing.GroupLayout.DEFAULT_SIZE, 149, Short.MAX_VALUE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel5)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jButton2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))))
+                .addContainerGap(21, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(87, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addGap(84, 84, 84))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel5)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jButton2)
-                        .addGap(22, 22, 22))))
+                .addComponent(jLabel2)
+                .addGap(84, 84, 84))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -120,12 +122,14 @@ public class LoginForm extends javax.swing.JFrame {
                     .addComponent(jLabel4)
                     .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jButton3)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 58, Short.MAX_VALUE)
+                .addComponent(btnLogin)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 32, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton2)
-                    .addComponent(jLabel5))
-                .addGap(17, 17, 17))
+                    .addComponent(jLabel5)
+                    .addComponent(jButton2))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton1)
+                .addGap(8, 8, 8))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -152,16 +156,65 @@ public class LoginForm extends javax.swing.JFrame {
         this.dispose();       
     }//GEN-LAST:event_jButton2ActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        String user = txtUsername.getText();
-        String pass = new String(txtPassword.getPassword());
+    private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
+                                        
+    String usernameInput = txtUsername.getText();
+    String passwordInput = new String(txtPassword.getPassword());
 
-        if (user.equals(RegisterForm.usernameSah) && pass.equals(RegisterForm.passwordSah) && !user.equals("")) {
-        javax.swing.JOptionPane.showMessageDialog(this, "Login Berhasil! Selamat Datang.");
+    if (usernameInput.isEmpty() || passwordInput.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Username dan Password harus diisi!", "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    // PROSES MEMBACA FILE TEKS UNTUK LOGIN
+    boolean loginSukses = false;
+    java.io.File file = new java.io.File("database_user.txt");
+
+    // Cek dulu apakah filenya ada (takutnya belum ada yang register sama sekali)
+    if (!file.exists()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Belum ada data user terdaftar! Silahkan register dulu.", "Login Gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
+        return;
+    }
+
+    try {
+        java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.FileReader(file));
+        String baris;
+
+        // Baca file baris demi baris sampai habis
+        while ((baris = reader.readLine()) != null) {
+            // Pisahkan teks berdasarkan tanda koma ","
+            // data[0] bakal jadi username, data[1] bakal jadi password
+            String[] data = baris.split(",");
+            
+            // Cocokkan inputan user dengan data di dalam file teks
+            if (data[0].equals(usernameInput) && data[1].equals(passwordInput)) {
+                loginSukses = true;
+                break; // Kalau ketemu yang cocok, langsung stop perulangan
+            }
+        }
+        reader.close(); // Wajib ditutup setelah dibaca
+
+        // Eksekusi hasil pencarian data
+        if (loginSukses) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Login Sukses! Selamat Datang.");
+            
+            // Pindah ke HomePage
+            HomePage home = new HomePage();
+            home.setVisible(true);
+            this.dispose();
         } else {
-        javax.swing.JOptionPane.showMessageDialog(this, "Username atau Password salah!", "Login Gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
-        }   
-    }//GEN-LAST:event_jButton3ActionPerformed
+            javax.swing.JOptionPane.showMessageDialog(this, "Username atau Password Salah!", "Login Gagal", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+
+    } catch (java.io.IOException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Error saat membaca database: " + e.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+    }//GEN-LAST:event_btnLoginActionPerformed
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
 
     public static void main(String args[]) {
@@ -170,8 +223,9 @@ public class LoginForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnLogin;
+    private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
